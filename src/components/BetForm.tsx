@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import '../style/BetForm.css'
+import { Col, Row } from 'react-bootstrap'
 import BetResult from './BetResult'
 import type { BetRecord } from '../types'
 
@@ -30,10 +30,10 @@ function BetForm({ onAddRecord }: BetFormProps) {
       return
     }
 
-      setSubmitted({
-        sum: Number(savedSum),
-        odd: Number(savedOdd),
-      })
+    setSubmitted({
+      sum: Number(savedSum),
+      odd: Number(savedOdd),
+    })
   }, [])
 
   const calculate = () => {
@@ -72,31 +72,65 @@ function BetForm({ onAddRecord }: BetFormProps) {
   }
 
   return (
-    <>
-      <section className="bet-form-container flex-center">
-        <div className="bet-form">
-          <h3 className="bet-title">Bet Calculator</h3>
+    <section
+      className="d-flex justify-content-center align-items-center min-vh-100 p-4 p-sm-5"
+      style={styles.container}
+    >
+      <div className="w-100 rounded-4 border shadow" style={styles.form}>
+        <h3 className="fw-bold mb-4" style={styles.title}>
+          Bet Calculator
+        </h3>
 
-          <div className="inputs-results">
-
-            <div className="bet-inputs">
-              <div className="sum-input input-pos">
-                <label htmlFor="sum">Sum:</label>
-                <input type="number" id="sum" placeholder="Enter sum"
-                  value={sum} onChange={(event) => setSum(event.target.value)} />
-                <p className={isOpenSum ? '' : 'error-message'}>Please enter sum 1-100000</p>
+        <Row className="g-4 gx-lg-5">
+          <Col xs={12} lg={7} className="min-w-0">
+            <div className="d-flex flex-column gap-3 pb-3">
+              <div>
+                <label htmlFor="sum" className="form-label fw-semibold" style={styles.label}>
+                  Sum:
+                </label>
+                <input
+                  type="number"
+                  id="sum"
+                  className="form-control"
+                  style={styles.control}
+                  placeholder="Enter sum"
+                  value={sum}
+                  onChange={(event) => setSum(event.target.value)}
+                />
+                <p className={`small mb-0 mt-1 ${isOpenSum ? 'text-danger' : 'd-none'}`}>
+                  Please enter sum 1-100000
+                </p>
               </div>
 
-              <div className="odd-input input-pos">
-                <label htmlFor="odd">Odd:</label>
-                <input type="number" id="odd" placeholder="Enter odd"
-                  value={odd} onChange={(event) => setOdd(event.target.value)} />
-                <p className={isOpenOdd ? '' : 'error-message'}>Please enter odd 1.01-1000</p>
+              <div>
+                <label htmlFor="odd" className="form-label fw-semibold" style={styles.label}>
+                  Odd:
+                </label>
+                <input
+                  type="number"
+                  id="odd"
+                  className="form-control"
+                  style={styles.control}
+                  placeholder="Enter odd"
+                  value={odd}
+                  onChange={(event) => setOdd(event.target.value)}
+                />
+                <p className={`small mb-0 mt-1 ${isOpenOdd ? 'text-danger' : 'd-none'}`}>
+                  Please enter odd 1.01-1000
+                </p>
               </div>
 
-              <div className="type-select input-pos">
-                <label htmlFor="type">Type:</label>
-                <select id="type" value={type} onChange={(event) => setType(event.target.value)}>
+              <div>
+                <label htmlFor="type" className="form-label fw-semibold" style={styles.label}>
+                  Type:
+                </label>
+                <select
+                  id="type"
+                  className="form-select"
+                  style={styles.control}
+                  value={type}
+                  onChange={(event) => setType(event.target.value)}
+                >
                   <option value="None">Choose Option</option>
                   <option value="Football">Football</option>
                   <option value="Basketball">Basketball</option>
@@ -105,24 +139,68 @@ function BetForm({ onAddRecord }: BetFormProps) {
                   <option value="Poker">Poker</option>
                   <option value="Roulette">Roulette</option>
                 </select>
-                <p className={isOpenType ? '' : 'error-message'}>Please choose type </p>
+                <p className={`small mb-0 mt-1 ${isOpenType ? 'text-danger' : 'd-none'}`}>
+                  Please choose type
+                </p>
               </div>
             </div>
+          </Col>
 
-            <div className="bet-results">
-              {submitted && (
-                <BetResult sum={submitted.sum} odd={submitted.odd} />
-              )}
-            </div>
+          <Col xs={12} lg={5} className="min-w-0 pt-1">
+            {submitted && (
+              <BetResult sum={submitted.sum} odd={submitted.odd} />
+            )}
+          </Col>
+        </Row>
 
-          </div>
-          <div className="submit-button-container">
-            <button className="submit-button" type="submit" onClick={calculate}>Calculate</button>
-          </div>
+        <div className="d-flex justify-content-end mt-4 w-100">
+          <button
+            type="button"
+            className="btn fw-bold px-3"
+            style={styles.submitButton}
+            onClick={calculate}
+          >
+            Calculate
+          </button>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
+
+const styles = {
+  container: {
+    backgroundColor: 'var(--bg-page)',
+    minHeight: '100vh',
+  },
+  form: {
+    maxWidth: '36rem',
+    padding: '1.75rem',
+    backgroundColor: 'var(--surface)',
+    borderColor: 'var(--border)',
+    boxShadow: 'var(--shadow-md)',
+  },
+  title: {
+    color: 'var(--text-heading)',
+    fontSize: '1.65rem',
+    margin: 0,
+  },
+  label: {
+    color: 'var(--text-label)',
+    fontSize: '0.9rem',
+  },
+  control: {
+    minHeight: '2.75rem',
+    color: 'var(--text-primary)',
+    backgroundColor: 'var(--bg-input)',
+    borderColor: 'var(--border-input)',
+  },
+  submitButton: {
+    minHeight: '2.75rem',
+    color: '#fff',
+    backgroundColor: 'var(--accent)',
+    borderColor: 'var(--accent)',
+  },
+} as const
 
 export default BetForm

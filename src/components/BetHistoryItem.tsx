@@ -1,21 +1,13 @@
-import '../style/BetHistoryItem.css'
 import type { BetRecord } from '../types'
 
-function BetHistoryItem({ id, date, sum, odd, type, won, profit }: BetRecord) {
-  const details = [
-    { name: 'id', value: id },
-    { name: 'date', value: date },
-    { name: 'sum', value: sum },
-    { name: 'odd', value: odd },
-    { name: 'type', value: type },
-    { name: 'won', value: won },
-    { name: 'profit', value: profit },
-  ]
-
+function BetHistoryItem(record: BetRecord) {
   return (
-    <div className="bet-history-item">
-      {details.map(({ name, value }) => (
-        <p key={name} className="bet-details">
+    <div
+      className="rounded-2 border shadow-sm p-3 min-w-0"
+      style={styles.item}
+    >
+      {Object.entries(record).map(([name, value]) => (
+        <p key={name} className="mb-0 py-1 small" style={styles.detail}>
           {name}: {value}
         </p>
       ))}
@@ -23,5 +15,17 @@ function BetHistoryItem({ id, date, sum, odd, type, won, profit }: BetRecord) {
   )
 }
 
-export default BetHistoryItem
+const styles = {
+  item: {
+    overflowWrap: 'anywhere',
+    backgroundColor: 'var(--surface)',
+    borderColor: 'var(--border)',
+    boxShadow: 'var(--shadow-sm)',
+  },
+  detail: {
+    color: 'var(--text-secondary)',
+    fontSize: '0.85rem',
+  },
+} as const
 
+export default BetHistoryItem
