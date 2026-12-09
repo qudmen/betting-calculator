@@ -1,9 +1,9 @@
 export type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'theme'
+export const THEME_STORAGE_KEY = 'theme'
 
 export function getStoredTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY)
+  const stored = localStorage.getItem(THEME_STORAGE_KEY)
   if (stored === 'light' || stored === 'dark') {
     return stored
   }
@@ -14,5 +14,5 @@ export function getStoredTheme(): Theme {
 
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme
-  localStorage.setItem(STORAGE_KEY, theme)
+  localStorage.setItem(THEME_STORAGE_KEY, theme)
 }

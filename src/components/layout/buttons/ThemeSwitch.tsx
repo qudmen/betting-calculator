@@ -1,5 +1,9 @@
+import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { applyTheme, getStoredTheme, type Theme } from '../../../theme'
+import { applyTheme, getStoredTheme, type Theme } from '../../../lib/theme'
+
+export const ThemeSwitchButtonTestId = 'theme-switch-button'
+export const ThemeSwitchIconTestId = 'theme-switch-icon'
 
 export default function ThemeSwitch() {
   const [theme, setTheme] = useState<Theme>(() => getStoredTheme())
@@ -22,34 +26,20 @@ export default function ThemeSwitch() {
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Light mode' : 'Dark mode'}
+      data-testid={ThemeSwitchButtonTestId}
     >
       {isDark ? (
-        <svg
-          style={styles.icon}
-          viewBox="0 0 24 24"
+        <Sun
+          size={20}
           aria-hidden
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-        </svg>
+          data-testid={ThemeSwitchIconTestId}
+        />
       ) : (
-        <svg
-          style={styles.icon}
-          viewBox="0 0 24 24"
+        <Moon
+          size={20}
           aria-hidden
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+          data-testid={ThemeSwitchIconTestId}
+        />
       )}
     </button>
   )
@@ -59,9 +49,5 @@ const styles = {
   button: {
     width: '2.5rem',
     height: '2.5rem',
-  },
-  icon: {
-    width: '1.25rem',
-    height: '1.25rem',
   },
 } as const

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import BetForm from './BetForm'
 import BetHistory from './BetHistory'
-import FloatingButtons from './widgets/FloatingButtons'
+import FloatingButtons from './layout/FloatingButtons'
 import type { BetRecord } from '../types'
 
 function App() {

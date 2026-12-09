@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796807904264" clover="3.2.0">
-  <project timestamp="1796807904264" name="All files">
-    <metrics statements="37" coveredstatements="14" conditionals="25" coveredconditionals="6" methods="7" coveredmethods="2" elements="69" coveredelements="22" complexity="0" loc="37" ncloc="37" packages="2" files="4" classes="4"/>
+<coverage generated="1796834689828" clover="3.2.0">
+  <project timestamp="1796834689828" name="All files">
+    <metrics statements="64" coveredstatements="41" conditionals="40" coveredconditionals="19" methods="18" coveredmethods="13" elements="122" coveredelements="73" complexity="0" loc="64" ncloc="64" packages="4" files="6" classes="6"/>
     <package name="components">
-      <metrics statements="37" coveredstatements="14" conditionals="25" coveredconditionals="6" methods="7" coveredmethods="2"/>
+      <metrics statements="39" coveredstatements="16" conditionals="25" coveredconditionals="6" methods="7" coveredmethods="2"/>
       <file name="BetForm.tsx" path="D:\Coding\react\betting-calculator\src\components\BetForm.tsx">
-        <metrics statements="34" coveredstatements="14" conditionals="25" coveredconditionals="6" methods="6" coveredmethods="2"/>
+        <metrics statements="35" coveredstatements="15" conditionals="25" coveredconditionals="6" methods="6" coveredmethods="2"/>
         <line num="11" count="1" type="stmt"/>
         <line num="12" count="1" type="stmt"/>
         <line num="13" count="1" type="stmt"/>
@@ -37,24 +37,63 @@
         <line num="62" count="0" type="stmt"/>
         <line num="71" count="0" type="stmt"/>
         <line num="74" count="1" type="stmt"/>
-        <line num="86" count="0" type="stmt"/>
-        <line num="93" count="0" type="stmt"/>
-        <line num="99" count="0" type="stmt"/>
+        <line num="98" count="0" type="stmt"/>
+        <line num="116" count="0" type="stmt"/>
+        <line num="132" count="0" type="stmt"/>
+        <line num="171" count="1" type="stmt"/>
       </file>
       <file name="BetResult.tsx" path="D:\Coding\react\betting-calculator\src\components\BetResult.tsx">
-        <metrics statements="3" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="9" count="0" type="stmt"/>
+        <metrics statements="4" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <line num="7" count="0" type="stmt"/>
+        <line num="8" count="0" type="stmt"/>
         <line num="10" count="0" type="stmt"/>
-        <line num="12" count="0" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
       </file>
     </package>
-    <package name="style">
-      <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-      <file name="BetForm.css" path="D:\Coding\react\betting-calculator\src\style\BetForm.css">
-        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+    <package name="components.layout">
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <file name="FloatingButtons.tsx" path="D:\Coding\react\betting-calculator\src\components\layout\FloatingButtons.tsx">
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="6" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
       </file>
-      <file name="BetResult.css" path="D:\Coding\react\betting-calculator\src\style\BetResult.css">
-        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+    </package>
+    <package name="components.layout.buttons">
+      <metrics statements="16" coveredstatements="16" conditionals="9" coveredconditionals="8" methods="8" coveredmethods="8"/>
+      <file name="ClearStorage.tsx" path="D:\Coding\react\betting-calculator\src\components\layout\buttons\ClearStorage.tsx">
+        <metrics statements="7" coveredstatements="7" conditionals="1" coveredconditionals="1" methods="3" coveredmethods="3"/>
+        <line num="3" count="2" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="11" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="15" count="2" type="stmt"/>
+        <line num="18" count="4" type="stmt"/>
+        <line num="33" count="2" type="stmt"/>
+      </file>
+      <file name="ThemeSwitch.tsx" path="D:\Coding\react\betting-calculator\src\components\layout\buttons\ThemeSwitch.tsx">
+        <metrics statements="9" coveredstatements="9" conditionals="8" coveredconditionals="7" methods="5" coveredmethods="5"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="9" count="7" type="stmt"/>
+        <line num="11" count="7" type="stmt"/>
+        <line num="12" count="7" type="stmt"/>
+        <line num="16" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="19" count="7" type="stmt"/>
+        <line num="21" count="7" type="stmt"/>
+        <line num="48" count="2" type="stmt"/>
+      </file>
+    </package>
+    <package name="lib">
+      <metrics statements="7" coveredstatements="7" conditionals="6" coveredconditionals="5" methods="2" coveredmethods="2"/>
+      <file name="theme.ts" path="D:\Coding\react\betting-calculator\src\lib\theme.ts">
+        <metrics statements="7" coveredstatements="7" conditionals="6" coveredconditionals="5" methods="2" coveredmethods="2"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="6" count="13" type="stmt"/>
+        <line num="7" count="13" type="cond" truecount="4" falsecount="0"/>
+        <line num="8" count="8" type="stmt"/>
+        <line num="10" count="5" type="cond" truecount="1" falsecount="1"/>
+        <line num="16" count="9" type="stmt"/>
+        <line num="17" count="9" type="stmt"/>
       </file>
     </package>
   </project>

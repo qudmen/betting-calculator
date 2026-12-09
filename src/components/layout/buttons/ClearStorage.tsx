@@ -1,9 +1,18 @@
 import { BrushCleaning } from 'lucide-react'
 
-export default function ClearStorage() {
+export const ClearStorageButtonTestId = 'clear-storage-button'
+export const ClearStorageIconTestId = 'clear-storage-icon'
+
+type ClearStorageProps = {
+  onReload?: () => void
+}
+
+export default function ClearStorage(
+  { onReload = () => window.location.reload() }: ClearStorageProps
+) {
   function clearStorage() {
     localStorage.clear()
-    window.location.reload()
+    onReload()
   }
 
   return (
@@ -14,8 +23,9 @@ export default function ClearStorage() {
       aria-label="Clear storage"
       title="Clear storage"
       onClick={clearStorage}
+      data-testid={ClearStorageButtonTestId}
     >
-      <BrushCleaning size={20} />
+      <BrushCleaning size={20} data-testid={ClearStorageIconTestId} />
     </button>
   )
 }

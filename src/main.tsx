@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './style/theme.css'
 import App from './components/App.tsx'
-import { applyTheme, getStoredTheme } from './theme'
+import { applyTheme, getStoredTheme } from './lib/theme.ts'
 
 applyTheme(getStoredTheme())
 
